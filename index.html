@@ -1,1 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoConexão - Do Campo à Mesa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-eco">Eco</span><span class="logo-conexao">Conexão</span>
+            </div>
+            <nav id="nav-menu">
+                <a href="#home" class="active" onclick="switchPage('home')">Início</a>
+                <a href="#simulador" onclick="switchPage('simulador')">Simulador & Jornada</a>
+                <a href="#sobre-mim" onclick="switchPage('sobre-mim')">Sobre Mim</a>
+                <a href="#agrinho" onclick="switchPage('agrinho')">O Agrinho 2026</a>
+            </nav>
+        </div>
+    </header>
 
+    <main class="content-container">
+        <!-- PÁGINA 1: HOME E SIMULADORES -->
+        <section id="page-home" class="page-section active">
+            <div class="hero-banner">
+                <h1>Agroforte, Futuro Sustentável</h1>
+                <p>O equilíbrio perfeito entre a alta produtividade do campo e a preservação do nosso meio ambiente.</p>
+                <button class="btn-primary" onclick="switchPage('simulador')">Explorar as Ferramentas</button>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🌾 O Conceito</h3>
+                    <p>O Portal EcoConexão conecta a comunidade urbana à realidade do campo, mostrando que a tecnologia e a responsabilidade ecológica caminham juntas na agricultura moderna.</p>
+                </div>
+                <div class="card">
+                    <h3>🚜 Rastreabilidade</h3>
+                    <p>Saiba exatamente de onde vem o seu alimento e descubra os processos sustentáveis, como o plantio direto e a rotação de culturas, que protegem o solo e a água.</p>
+                </div>
+                <div class="card">
+                    <h3>💧 Preservação</h3>
+                    <p>Conheça as histórias de produtores reais que dedicam suas vidas a produzir com excelência enquanto protegem matas ciliares e nascentes vitais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA DE SIMULADORES (DIVIDIDA CONFORME REQUISITOS) -->
+        <section id="page-simulador" class="page-section">
+            <h2 class="section-title">Portal EcoConexão: Do Campo à Mesa</h2>
+            
+            <!-- Recurso 1: Infográfico Interativo -->
+            <div class="sub-section">
+                <h3>🌱 Infográfico Interativo: A Jornada Sustentável</h3>
+                <p class="section-desc">Clique nas etapas abaixo para descobrir como o leite e os grãos chegam à sua mesa de forma equilibrada com a natureza.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item active" onclick="showTimelineStep(1)" id="step-btn-1">
+                        <div class="step-num">1</div>
+                        <div class="step-title">Plantio Direto</div>
+                    </div>
+                    <div class="timeline-item" onclick="showTimelineStep(2)" id="step-btn-2">
+                        <div class="step-num">2</div>
+                        <div class="step-title">Rotação de Culturas</div>
+                    </div>
+                    <div class="timeline-item" onclick="showTimelineStep(3)" id="step-btn-3">
+                        <div class="step-num">3</div>
+                        <div class="step-title">Manejo Tecnológico</div>
+                    </div>
+                    <div class="timeline-item" onclick="showTimelineStep(4)" id="step-btn-4">
+                        <div class="step-num">4</div>
+                        <div class="step-title">Logística e Mesa</div>
+                    </div>
+                </div>
+
+                <div class="timeline-content" id="timeline-text-box">
+                    <h4 id="timeline-title">Etapa 1: Plantio Direto na Palha</h4>
+                    <p id="timeline-desc">O solo não é revolvido. A semente é colocada diretamente sob os resíduos da colheita anterior. Isso evita a erosão, mantém a umidade da terra, economiza água e fixa o carbono no solo, combatendo o aquecimento global.</p>
+                </div>
+            </div>
+
+            <!-- Recurso 2: Calculadora de Pegada Verde -->
+            <div class="sub-section">
+                <h3>📊 Calculadora de Pegada Verde urb-rural</h3>
+                <p class="section-desc">Insira a estimativa do seu consumo semanal médio para ver o impacto positivo ao escolher produtos originados de produtores conscientes.</p>
+                
+                <div class="calculator-box">
+                    <div class="form-group">
+                        <label for="calc-leite">Consumo de Leite / Derivados (Litros/Quilos por semana):</label>
+                        <input type="number" id="calc-leite" min="0" value="3" oninput="calcularPegada()">
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-graos">Consumo de Grãos (Arroz, feijão, soja, milho - Kg por semana):</label>
+                        <input type="number" id="calc-graos" min="0" value="2" oninput="calcularPegada()">
+                    </div>
+                    
+                    <div class="calc-result" id="resultado-pegada">
+                        <h4>Seu Impacto Positivo Estimado:</h4>
+                        <p>Ao apoiar produtores sustentáveis, você ajudou a economizar cerca de <strong>150 litros</strong> de água de manejo e colaborou com a preservação de <strong>45m²</strong> de áreas nativas e matas ciliares esta semana!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recurso 3: Espaço do Produtor -->
+            <div class="sub-section">
+                <h3>🎙️ Espaço do Produtor: Vozes do Campo</h3>
+                <p class="section-desc">Entrevistas e depoimentos reais sobre o equilíbrio entre a alta produtividade e a conservação das águas.</p>
+                
+                <div class="interview-card">
+                    <div class="interview-avatar">👨‍🌾</div>
+                    <div class="interview-body">
+                        <h4>Seu Cláudio Antunes — Produtor na região do Paraná</h4>
+                        <p class="quote">"No começo, as pessoas achavam que preservar a mata ciliar da nascente tirava espaço da lavoura. Hoje, com a agricultura de precisão, eu produzo o dobro na mesma área e a água que abastece minha propriedade e a cidade vizinha está cada vez mais limpa e abundante."</p>
+                        <span class="tag-audio">▶️ Ouvir Podcast (Simulado)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 2: SOBRE MIM -->
+        <section id="page-sobre-mim" class="page-section">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="profile-container">
+                <div class="profile-avatar">🎯</div>
+                <div class="profile-text">
+                    <h3>Estudante e Cidadão do Futuro</h3>
+                    <p>Olá! Sejam bem-vindos ao meu projeto. Sou um estudante apaixonado por tecnologia, inovação e pelo futuro do nosso planeta. Resido no Paraná, uma das principais potências agrícolas do Brasil, onde o campo bate recordes de produção todos os anos.</p>
+                    <p>Desenvolvi este site com o objetivo de conectar a comunidade acadêmica e urbana à rotina do produtor rural moderno. Acredito que a educação ambiental e o desenvolvimento tecnológico são as chaves fundamentais para garantir que as próximas gerações tenham um planeta próspero, verde e com segurança alimentar.</p>
+                    <p><strong>Minha Missão com este Projeto:</strong> Mostrar de forma prática e visual que o desenvolvimento econômico e o respeito ecológico não são inimigos, mas sim parceiros essenciais para um futuro sustentável.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 3: SOBRE O AGRINHO -->
+        <section id="page-agrinho" class="page-section">
+            <h2 class="section-title">O Projeto Agrinho 2026</h2>
+            <div class="agrinho-content">
+                <div class="banner-agrinho">
+                    <h3>Agroforte, Futuro Sustentável: Equilíbrio entre Produção e Meio Ambiente</h3>
+                </div>
+                <p>O <strong>Programa Agrinho</strong> é a maior iniciativa de responsabilidade social do Sistema FAEP/SENAR-PR. Há décadas, ele move escolas públicas e particulares, professores e alunos em torno de temas de relevância social, ambiental e econômica.</p>
+                
+                <div class="agrinho-pillars">
+                    <div class="pillar">
+                        <h4>O Tema de 2026</h4>
+                        <p>Este ano, o foco total está em desmistificar a relação entre agro e ecologia. O "Agroforte" representa a força econômica, a segurança alimentar e as exportações. O "Futuro Sustentável" traduz o compromisso definitivo com as metas ambientais mundiais.</p>
+                    </div>
+                    <div class="pillar">
+                        <h4>Inovação nas Escolas</h4>
+                        <p>O Agrinho estimula a pesquisa científica, a escrita, o desenho e o desenvolvimento de soluções digitais (como este portal!), premiando os trabalhos que melhor traduzem as soluções sustentáveis para os desafios cotidianos.</p>
+                    </div>
+                </div>
+
+                <div class="info-highlight">
+                    <p>💡 <strong>Sabia que...</strong> Práticas impulsionadas pelo Agrinho e pelo SENAR ajudam milhares de propriedades rurais a se adequarem ao Código Florestal, recuperando solos degradados e transformando o Paraná em referência internacional de agricultura sustentável?</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Projeto Agrinho. Desenvolvido com foco em Sustentabilidade e Inovação.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
